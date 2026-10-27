@@ -1,0 +1,33 @@
+{
+  "name": "atelier-poster-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "templates": "node scripts/build-templates.mjs",
+    "elements": "node scripts/build-elements.mjs",
+    "xmlgt": "node scripts/build-xmlgt.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.1",
+    "@mlc-ai/web-llm": "^0.2.85",
+    "@tabler/icons": "^3.48.0",
+    "ag-psd": "^30.2.0",
+    "jspdf": "2.5.2",
+    "nice-color-palettes": "^4.0.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tesseract.js": "^7.0.0",
+    "utif": "^3.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "typescript": "5.6.3",
+    "vite": "6.0.7"
+  }
+}

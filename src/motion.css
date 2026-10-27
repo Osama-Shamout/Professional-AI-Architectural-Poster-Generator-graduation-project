@@ -1,0 +1,159 @@
+/* Hover and press motion for the whole app.
+   Scale (transitions.dev tokens): hover in is quick and direct, hover out is a little softer;
+   presses scale to .96; nothing animates `all`. Pointer-following effects come from lib/pointerfx.ts. */
+:root {
+  --duration-quick: 150ms;
+  --duration-fast: 250ms;
+  --duration-medium: 350ms;
+  --ease-smooth-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-settle: cubic-bezier(.34, 1.36, .64, 1);
+}
+
+/* ---------- presses: every button gives way under the click ---------- */
+.btn, .chip, .icon-btn, .home-tabs button, .kind-add, .ex-card, .gal-thumb, .font, .seg button, .tabs button, .link-btn, .logo-btn, .gal-styles button {
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active:not(:disabled), .chip:active, .icon-btn:active:not(:disabled), .font:active, .logo-btn:active, .gal-styles button:active { transform: scale(.96); }
+
+@media (hover: hover) and (pointer: fine) {
+  /* ---------- primary buttons: lift, deeper shadow, a light sweep across ---------- */
+  .btn.primary { transition: transform var(--duration-medium) var(--ease-settle), box-shadow var(--duration-medium) var(--ease-smooth-out), background-color var(--duration-fast); }
+  .btn.primary::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .38) 48%, transparent 66%);
+    transform: translateX(-120%); transition: transform 0s;
+  }
+  .btn.primary:hover:not(:disabled) { transform: translateY(-2px); transition-duration: var(--duration-fast); }
+  .btn.primary:hover:not(:disabled)::after { transform: translateX(120%); transition: transform 700ms var(--ease-smooth-out); }
+  .btn.primary:active:not(:disabled) { transform: translateY(0) scale(.96); transition-duration: 80ms; }
+  .btn.primary svg { transition: transform var(--duration-fast) var(--ease-settle); }
+  .btn.primary:hover:not(:disabled) svg { transform: translateY(1px); }
+
+  /* ---------- ghost / outline buttons and chips ---------- */
+  .btn.ghost.tpl, .chip { transition: transform var(--duration-medium) var(--ease-settle), background-color var(--duration-quick), border-color var(--duration-quick), color var(--duration-quick), box-shadow var(--duration-fast); }
+  .btn.ghost.tpl:hover:not(:disabled), .chip:hover:not(.on) { transform: translateY(-1px); border-color: var(--ink); box-shadow: 0 6px 16px rgba(19, 32, 74, .1); transition-duration: var(--duration-quick); }
+  .btn.ghost.tpl svg { transition: transform var(--duration-fast) var(--ease-settle); }
+  .btn.ghost.tpl:hover svg { transform: rotate(-12deg) scale(1.1); }
+  .btn.edit { transition: transform var(--duration-medium) var(--ease-settle), box-shadow var(--duration-fast); }
+  .btn.edit:hover { transform: translateY(-1px); }
+  .btn.edit svg { transition: transform var(--duration-fast) var(--ease-settle); transform-origin: 20% 80%; }
+  .btn.edit:hover svg { transform: rotate(-14deg); }
+
+  /* ---------- icon buttons ---------- */
+  .icon-btn { transition: background-color var(--duration-quick), color var(--duration-quick), transform var(--duration-fast) var(--ease-settle); }
+  .icon-btn:hover:not(:disabled) svg { transform: scale(1.12); }
+  .icon-btn svg { transition: transform var(--duration-fast) var(--ease-settle); }
+
+  /* ---------- text links: the underline draws in from the start ---------- */
+  .link-btn {
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat, linear-gradient(var(--line-2), var(--line-2)) 0 100% / 100% 1px no-repeat;
+    padding-bottom: 3px; transition: background-size var(--duration-medium) var(--ease-smooth-out), color var(--duration-quick);
+  }
+  [dir='rtl'] .link-btn { background-position: 100% 100%, 100% 100%; }
+  .link-btn:hover:not(:disabled) { background-size: 100% 2px, 100% 1px; color: var(--accent); }
+
+  /* ---------- logo: the sheet's title band fills ---------- */
+  .logo svg rect:nth-child(3) { transition: height var(--duration-medium) var(--ease-settle); }
+  .logo-btn:hover .logo svg rect:nth-child(3) { height: 18px; }
+
+  /* ---------- home tabs: a soft pill follows the cursor between tabs ---------- */
+  .home-tabs { position: relative; }
+  .home-tabs::before {
+    content: ''; position: absolute; top: 4px; bottom: 4px; left: 0; width: var(--hw, 0); border-radius: 10px;
+    background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line);
+    transform: translateX(var(--hx, 0)); opacity: 0; pointer-events: none;
+    transition: transform var(--duration-fast) var(--ease-smooth-out), width var(--duration-fast) var(--ease-smooth-out), opacity var(--duration-quick);
+  }
+  .home-tabs.hovering::before { opacity: 1; }
+  .home-tabs button { position: relative; z-index: 1; }
+  .home-tabs button:hover { background: transparent; }
+
+  /* ---------- drawing-type boxes: lift, a light under the cursor, icon nods ---------- */
+  .kind { transition: transform var(--duration-medium) var(--ease-settle), box-shadow var(--duration-medium) var(--ease-smooth-out); }
+  .kind::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0;
+    background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--tint) 34%, transparent), transparent 70%);
+    transition: opacity var(--duration-fast);
+  }
+  .kind:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--tint) 70%, var(--line)), 0 18px 40px rgba(19, 32, 74, .12); transition-duration: var(--duration-fast); }
+  .kind:hover::after { opacity: 1; }
+  .kind-add, .kind-thumbs { position: relative; z-index: 1; }
+  .kind-add b { transition: color var(--duration-quick); }
+  .kind-thumbs li { transition: transform var(--duration-fast) var(--ease-settle), box-shadow var(--duration-fast); }
+  .kind-thumbs li:hover { transform: translateY(-2px) scale(1.12); box-shadow: 0 8px 18px rgba(19, 32, 74, .22); z-index: 2; }
+
+  /* ---------- boards that lean toward the cursor (examples, templates) ---------- */
+  [data-tilt] { transform-style: preserve-3d; }
+  .ex-card .ex-board, .gal-thumb {
+    transform: perspective(900px) rotateX(var(--rx, 0)) rotateY(var(--ry, 0)) translateY(0);
+    transition: transform 600ms var(--ease-settle), box-shadow var(--duration-medium) var(--ease-smooth-out);
+  }
+  .ex-card.tilting .ex-board, .gal-card .gal-thumb.tilting {
+    transform: perspective(900px) rotateX(var(--rx, 0)) rotateY(var(--ry, 0)) translateY(-8px) scale(1.02);
+    transition: transform 120ms linear, box-shadow var(--duration-fast);
+    box-shadow: 0 0 0 2px var(--accent), 0 30px 60px rgba(19, 32, 74, .28);
+  }
+  .ex-board::after, .gal-thumb::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 3; opacity: 0;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, .55), transparent 55%);
+    mix-blend-mode: soft-light; transition: opacity var(--duration-medium);
+  }
+  .ex-card.tilting .ex-board::after, .gal-thumb.tilting::after { opacity: 1; }
+  .ex-card .ex-open { display: inline-block; transition: transform var(--duration-fast) var(--ease-settle), letter-spacing var(--duration-fast); }
+  .ex-card:hover .ex-open { transform: translateX(4px); }
+  [dir='rtl'] .ex-card:hover .ex-open { transform: translateX(-4px); }
+  .ex-card .ex-name { transition: color var(--duration-quick); }
+  .ex-card:hover .ex-name { color: var(--accent); }
+
+  /* ---------- copy-a-poster steps and tool rows: light follows the cursor ---------- */
+  .copy-steps li { position: relative; overflow: hidden; transition: transform var(--duration-medium) var(--ease-settle), box-shadow var(--duration-medium); }
+  .copy-steps li::after, .land-tools li::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%);
+    transition: opacity var(--duration-fast);
+  }
+  .copy-steps li:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--line), 0 24px 50px rgba(19, 32, 74, .14); transition-duration: var(--duration-fast); }
+  .copy-steps li:hover::after, .land-tools li:hover::after { opacity: 1; }
+  .copy-steps li:hover .ca-fill, .copy-steps li:hover .ca-found { animation: fade .5s both; }
+  .copy-art { transition: transform var(--duration-medium) var(--ease-settle); }
+  .copy-steps li:hover .copy-art { transform: scale(1.04); }
+  .land-tools li { position: relative; transition: background-color var(--duration-fast); border-radius: 0; }
+  .land-tools li b { transition: transform var(--duration-fast) var(--ease-settle), color var(--duration-quick); }
+  .land-tools li:hover b { transform: translateX(4px); color: var(--accent); }
+  [dir='rtl'] .land-tools li:hover b { transform: translateX(-4px); }
+
+  /* ---------- gallery details ---------- */
+  .gal-styles button { transition: transform var(--duration-fast) var(--ease-settle), box-shadow var(--duration-quick); }
+  .gal-styles button:hover { transform: scale(1.18); }
+  .pal-strip .pal { transition: transform var(--duration-fast) var(--ease-settle), box-shadow var(--duration-quick); }
+  .pal-strip .pal:hover { transform: translateY(-2px) scale(1.06); }
+  .gal-card .gal-name { transition: color var(--duration-quick); }
+  .gal-card:hover .gal-name { color: var(--accent); }
+
+  /* ---------- board screen ---------- */
+  .variant { transition: transform var(--duration-medium) var(--ease-settle), box-shadow var(--duration-fast); }
+  .variant:hover { transform: translateY(-5px) scale(1.04); box-shadow: 0 0 0 1px var(--line-2), 0 14px 28px rgba(19, 32, 74, .18); transition-duration: var(--duration-fast); }
+  .variant.on:hover { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent), 0 14px 28px rgba(19, 32, 74, .18); }
+  .asset { transition: background-color var(--duration-quick), border-color var(--duration-quick), transform var(--duration-fast) var(--ease-settle); }
+  .asset:hover { transform: translateX(3px); }
+  [dir='rtl'] .asset:hover { transform: translateX(-3px); }
+  .asset-thumb { transition: transform var(--duration-fast) var(--ease-settle), box-shadow var(--duration-fast); }
+  .asset:hover .asset-thumb { transform: scale(1.06) rotate(-1.5deg); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06), 0 6px 14px rgba(19, 32, 74, .16); }
+  .tabs button { transition: color var(--duration-quick); }
+  .tabs button:hover:not(.on) { color: var(--ink-2); }
+  .font { transition: border-color var(--duration-quick), background-color var(--duration-quick), transform var(--duration-fast) var(--ease-settle), box-shadow var(--duration-fast); }
+  .font:hover:not(.on) { transform: translateY(-2px); border-color: var(--line-2); box-shadow: 0 8px 18px rgba(19, 32, 74, .1); }
+  .font b { transition: transform var(--duration-fast) var(--ease-settle); }
+  .font:hover b { transform: scale(1.12); }
+  .seg button:hover:not(.on) { color: var(--ink); }
+  .toggle:hover i::after { transform: scale(1.08); }
+  .toggle:hover input:checked + i::after { transform: translateX(15px) scale(1.08); }
+  .demo-chip { transition: transform var(--duration-fast) var(--ease-settle); }
+  .ed-tools button:hover:not(.on) svg { transform: scale(1.1); }
+  .ed-tools button svg { transition: transform var(--duration-fast) var(--ease-settle); }
+}
+
+/* Keyboard focus gets the same lift as hover, so the motion is not mouse-only. */
+.kind:focus-within { box-shadow: 0 0 0 2px var(--accent); }
+.ex-card:focus-visible .ex-board, .gal-thumb:focus-visible { box-shadow: 0 0 0 3px var(--accent), var(--shadow-lg); }
